@@ -115,8 +115,15 @@ nav a.hl{align-self:center;margin:0 6px;padding-block:5px;border-radius:8px;back
 @media(min-width:861px) and (max-height:599px){#lich{--ex:86px;padding-top:6px}#lich .head{margin-bottom:5px}#lich .mnav button{min-height:32px;height:32px}#cal>span{padding:1px 0}}
 @media(min-width:1060px){#cwrap{display:grid;grid-template-columns:calc(7*var(--cw)) minmax(0,1fr);gap:16px;align-items:start}#agenda{margin:0;max-height:calc(var(--h)*var(--rows,5) + 36px);overflow-y:auto}#agenda .gh button{flex:none}#agenda .row>em{width:88px}}
 </style>
+<style>
+#nbox{margin-top:12px;background:#fff3b8;padding:12px 14px;display:flex;flex-direction:column}
+#nbox label{font-weight:700;font-size:18px;margin-bottom:6px}
+#i-note{flex:1;min-height:120px;resize:vertical;border-color:#d9c06a;background:#fffdf0;font-size:16px;line-height:1.45}
+@media(min-width:1060px){#side{display:flex;flex-direction:column;gap:12px;height:calc(var(--h)*var(--rows,5) + 36px)}#side #agenda{flex:0 1 auto;min-height:0;max-height:none}#nbox{flex:1 0 150px;margin:0}#i-note{min-height:0;resize:none}}
+@media(min-width:1060px) and (max-width:1300px){#agenda .gh{flex-wrap:wrap}#agenda .row{flex-wrap:wrap}#agenda .row>em{width:auto}#agenda .row>div{order:3;flex:1 0 100%;padding:0}#agenda .row>.text{margin-left:auto}}
+</style>
 <section id="lich" class="band tint"><div class="head"><h2>Lịch tháng</h2><div class="mnav"><button data-cm="-1" aria-label="Tháng trước">‹</button><b id="clabel"></b><button data-cm="1" aria-label="Tháng sau">›</button><button class="now" data-cm="0">Hôm nay</button></div></div>
-<div id="cwrap"><div id="cal"></div><div id="agenda" class="sheet"></div></div></section>
+<div id="cwrap"><div id="cal"></div><div id="side"><div id="agenda" class="sheet"></div><div id="nbox" class="sheet"><label for="i-note">Note quan trọng</label><textarea id="i-note" maxlength="10000" placeholder="Gõ note vào đây, trang tự lưu" disabled></textarea></div></div></div></section>
 
 <section id="bhxh" class="band"><div class="head"><h2>Theo dõi <mark>BHXH</mark> và <mark>Dragon Capital</mark></h2><button class="main" data-new="cases">Thêm hồ sơ</button></div>
 <div id="flt"><input type="search" id="cs-q" aria-label="Tìm hồ sơ" placeholder="Tìm tên, phòng, ghi chú"><select id="cs-m" aria-label="Lọc theo tháng"></select><select id="cs-j" aria-label="Lọc theo việc"><option value="">Mọi loại việc</option><option>Khai tăng</option><option>Khai giảm</option><option>Khai điều chỉnh</option><option value="dc">Có việc Dragon Capital</option></select><label class="sw"><input type="checkbox" id="cs-d" checked>Hiện hồ sơ đã xong</label></div>
@@ -419,7 +426,7 @@ function render(){
   for(const m of new Set([mplus(C,-1),C,mplus(C,1),...S.marks.filter(k=>k.date&&k.date.slice(0,7)===C).map(k=>k.id.slice(0,7))]))insts(m).forEach(x=>pu('marks',x,x.date,x.name,'',x.done,kc(x.color)));
   S.events.forEach(o=>pu('events',o,o.date,o.title,o.time));S.tasks.forEach(o=>pu('tasks',o,o.date,o.title,o.time,o.done));S.works.forEach(o=>pu('works',o,o.due,'Hạn: '+o.title,'',o.done));S.personal.forEach(o=>pu('personal',o,o.date,o.title,o.time,o.done));
   E.sort(by(e=>e.date,e=>e.c!=='marks',e=>e.time||'99'));const on={};E.forEach(e=>(on[e.date]??=[]).push(e));
-  $('clabel').textContent=mvn(C);$('lich').style.setProperty('--rows',Math.max(5,grid(C).length/7));
+  noteView();$('clabel').textContent=mvn(C);$('lich').style.setProperty('--rows',Math.max(5,grid(C).length/7));
   put('cal',W7.map(w=>`<span>${w}</span>`).join('')+grid(C).map(x=>{const L=on[x]||[];return `<button id="d-${x}" data-day="${x}" class="${x.slice(0,7)!==C?'off':''} ${x===T?'now':''} ${isWe(x)?'we':''}" aria-pressed="${x===sel}" aria-label="${vn(x)}, ${L.length} mục"><b>${+x.slice(8)}</b><span class="pills">${L.slice(0,4).map(e=>`<span class="pill ${e.k}">${esc(e.title)}</span>`).join('')}<span class="more" data-n="${L.length}"></span></span><i class="n1"></i></button>`}).join(''));fit();
   const KN={marks:'Định kỳ',tasks:'Việc',works:'Phát sinh',personal:'Cá nhân',events:'Lịch'};
   put('agenda',`<div class="gh"><h3>${WD[D(sel).getDay()]}, ${vn(sel)}</h3><button data-evt aria-label="Thêm lịch ngày này">Thêm lịch</button></div>`+((on[sel]||[]).map((e,i)=>`<div class="row ${e.done?'done':''}"><em class="${e.k}">${KN[e.c]}</em><div><p class="ttl">${esc(e.title)}</p>${e.time?`<p class="muted">${esc(e.time)}</p>`:''}</div><button class="text" id="a-${i}" data-ed="${e.c}|${esc(e.id)}">Sửa</button></div>`).join('')||'<p class="empty">Ngày này chưa có gì.</p>'));
@@ -600,6 +607,15 @@ $('fi').addEventListener('submit',async e=>{e.preventDefault();const{out}=parseX
 
 /* chừa chỗ cho phần ghim khi bấm menu */
 const pinRO=new ResizeObserver(()=>{const n=document.querySelector('nav').offsetHeight,e=document.documentElement.style;e.setProperty('--pin',$('top').offsetHeight+n+'px');e.scrollPaddingTop=Math.max(0,n-6)+'px'});pinRO.observe($('top'));pinRO.observe(document.querySelector('nav'));
+
+/* ---------- note quan trọng: tự lưu khi ngừng gõ ---------- */
+let nd=false,nt;
+function noteView(){const e=$('i-note');e.disabled=!ready.settings;const v=get('settings','note')?.text||'';if(ready.settings&&!nd&&e.value!==v)e.value=v}
+function noteSave(){clearTimeout(nt);if(!nd)return;const v=$('i-note').value;
+  wr('settings/note','set',{text:v}).then(()=>{S.settings=[...S.settings.filter(x=>x.id!=='note'),{id:'note',text:v}];if($('i-note').value===v)nd=false}).catch(()=>{})}
+$('i-note').addEventListener('input',()=>{nd=true;clearTimeout(nt);nt=setTimeout(noteSave,700)});
+$('i-note').addEventListener('blur',noteSave);addEventListener('pagehide',noteSave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')noteSave()});
 
 /* ---------- khởi động ---------- */
 const QI=['q-today','q-soon','q-work','cs-q','i-t','q-per'];
