@@ -181,14 +181,18 @@ nav a.hl{align-self:center;margin:0 6px;padding-block:5px;border-radius:8px;back
 #cs .mth td{border:0;padding-top:20px;font-weight:700;font-size:19px}
 #cs td p{padding-top:8px;line-height:1.4}#cs .ct{text-align:center}#cs .ct .tick{margin:0 auto}
 #cs tr.done{color:var(--soft)}#cs td:last-child:not([colspan]){padding-inline:0;text-align:right}
-@media(max-width:1080px){#cs table,#cs tbody,#cs tr,#cs td{display:block;width:auto!important}#cs thead{display:none}
+@media(max-width:960px){#cs table,#cs tbody,#cs tr,#cs td{display:block;width:auto!important}#cs thead{display:none}
 #cs tr:not(.mth){border:1px solid var(--line);border-radius:12px;background:#fdfefc;padding:12px 14px;margin:10px 0;position:relative}
 #cs td{border:0;padding:0}#cs td:empty{display:none}#cs td p{padding:3px 0}
 #cs td[data-l]:not(:empty){display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;align-items:baseline;text-align:left}
 #cs td[data-l]::before{content:attr(data-l);color:var(--soft)}
 #cs .ct[data-l]:not(:empty){align-items:center}#cs .ct .tick{margin:0 0 0 -9px}
 #cs .nm{padding-right:64px;font-size:18px}#cs td:last-child:not([colspan]){position:absolute;top:4px;right:6px}}
-@media(min-width:680px) and (max-width:1080px){#cs tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cs .mth{grid-column:1/-1}}
+@media(min-width:680px) and (max-width:960px){#cs tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#cs .mth{grid-column:1/-1}}
+/* kẻ ô: máy tính là bảng, màn hình hẹp là thẻ có đường kẻ giữa các dòng */
+@media(min-width:961px){#cs{padding:14px}#cs th,#cs td,#cs .mth td{border:1px solid #aab6cc}#cs th{background:var(--wood);color:var(--ink);text-align:center;vertical-align:middle;padding:8px 5px}#cs td{padding:5px 8px 9px}#cs .mth td{background:var(--tint);padding:8px 10px}#cs td:last-child:not([colspan]){text-align:center}#cs tr:not(.mth):hover td{background:#f0f4fb}}
+@media(min-width:961px) and (max-width:1150px){#cs{padding:8px}#cs table{font-size:15px}#cs th{font-size:14px}#cs td{padding-inline:5px}#cs td:nth-child(4),#cs td:nth-child(6){font-size:14px;letter-spacing:-.02em}}
+@media(max-width:960px){#cs tr:not(.mth){border-color:#aab6cc}#cs td[data-l]:not(:empty){border-top:1px solid var(--line);padding:4px 0}}
 </style>
 
 
