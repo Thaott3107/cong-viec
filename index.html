@@ -117,13 +117,12 @@ nav a.hl{align-self:center;margin:0 6px;padding-block:5px;border-radius:8px;back
 </style>
 <style>
 #nbox{margin-top:12px;background:#fff3b8;padding:12px 14px;display:flex;flex-direction:column}
-#nbox label{font-weight:700;font-size:18px;margin-bottom:6px}
 #i-note{flex:1;min-height:120px;resize:vertical;border-color:#d9c06a;background:#fffdf0;font-size:16px;line-height:1.45}
 @media(min-width:1060px){#side{display:flex;flex-direction:column;gap:12px;height:calc(var(--h)*var(--rows,5) + 36px)}#side #agenda{flex:0 1 auto;min-height:0;max-height:none}#nbox{flex:1 0 150px;margin:0}#i-note{min-height:0;resize:none}}
 @media(min-width:1060px) and (max-width:1300px){#agenda .gh{flex-wrap:wrap}#agenda .row{flex-wrap:wrap}#agenda .row>em{width:auto}#agenda .row>div{order:3;flex:1 0 100%;padding:0}#agenda .row>.text{margin-left:auto}}
 </style>
 <section id="lich" class="band tint"><div class="head"><h2>Lịch tháng</h2><div class="mnav"><button data-cm="-1" aria-label="Tháng trước">‹</button><b id="clabel"></b><button data-cm="1" aria-label="Tháng sau">›</button><button class="now" data-cm="0">Hôm nay</button></div></div>
-<div id="cwrap"><div id="cal"></div><div id="side"><div id="agenda" class="sheet"></div><div id="nbox" class="sheet"><label for="i-note">Note quan trọng</label><textarea id="i-note" maxlength="10000" placeholder="Gõ note vào đây, trang tự lưu" disabled></textarea></div></div></div></section>
+<div id="cwrap"><div id="cal"></div><div id="side"><div id="agenda" class="sheet"></div><div id="nbox" class="sheet"><textarea id="i-note" aria-label="Note quan trọng" maxlength="10000" placeholder="Gõ note vào đây, trang tự lưu" disabled></textarea></div></div></div></section>
 
 <section id="bhxh" class="band"><div class="head"><h2>Theo dõi <mark>BHXH</mark> và <mark>Dragon Capital</mark></h2><button class="main" data-new="cases">Thêm hồ sơ</button></div>
 <div id="flt"><input type="search" id="cs-q" aria-label="Tìm hồ sơ" placeholder="Tìm tên, phòng, ghi chú"><select id="cs-m" aria-label="Lọc theo tháng"></select><select id="cs-j" aria-label="Lọc theo việc"><option value="">Mọi loại việc</option><option>Khai tăng</option><option>Khai giảm</option><option>Khai điều chỉnh</option><option value="dc">Có việc Dragon Capital</option></select><label class="sw"><input type="checkbox" id="cs-d" checked>Hiện hồ sơ đã xong</label></div>
